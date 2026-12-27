@@ -2,35 +2,6 @@
 
 A compact Owlbear Rodeo extension for one GM and their players. It runs in the browser with the bundled Owlbear SDK. No account, server application, analytics, or database is required for Turnwatch.
 
-## Push the repository
-
-The Git ZIP includes one initial commit on `main`. Extract the whole archive, including the hidden `.git` and `.github` directories. Open a terminal in the resulting `Turnwatch` folder. Create an empty remote repository without a generated README, license or gitignore, then replace the example URL below with its clone URL.
-
-```sh
-git remote add origin https://github.com/YOUR-ACCOUNT/YOUR-REPO.git
-git push -u origin main
-```
-
-You can use any Git host. Pushing shares the files with whoever has access to that repository. The initial commit uses a generic project identity. Future commits use your own Git configuration.
-
-## Optional GitHub Pages installation
-
-1. In GitHub open **Settings → Pages** and set the source to **GitHub Actions**.
-2. Under **Actions → Deploy Turnwatch**, select **Run workflow** on `main`. The workflow runs tests, builds the extension for the configured Pages path and deploys only `dist/`. Repeat this step to publish updates. A push alone will not trigger deployment.
-3. Copy the manifest link from the workflow summary. For a standard project site it looks like `https://YOUR-ACCOUNT.github.io/YOUR-REPO/manifest.json`. Make sure the URL loads JSON without a sign-in prompt.
-4. Choose **Add Extension** in your Owlbear profile, paste that link and enable **Turnwatch Initiative** for the room.
-
-The published extension files must be accessible to everyone playing. Only use a hosting origin you trust. GitHub project sites under the same hostname share a browser storage origin.
-
-## Other static hosting
-
-1. Run `npm ci` and `npm run build` with Node.js 24. Upload only the contents of `dist/` to a dedicated HTTPS site. Keep the assets folder and filenames intact. The site root should contain manifest.json, index.html and background.html. Never serve the working tree or the .git directory.
-2. Allow unauthenticated GET requests and cross-origin reads of the public extension files. The included _headers file sets the headers on hosts that support that format. For other servers, configure the equivalent headers yourself. In particular, serve the manifest as application/json with Access-Control-Allow-Origin set to * and allow framing from https://www.owlbear.rodeo. Avoid X-Frame-Options DENY or SAMEORIGIN. Serve JavaScript as JavaScript and SVG as image/svg+xml.
-3. Open the hosted site to preview fictional examples. **Copy manifest URL** copies the install address. It should look like https://your-host.example/manifest.json. Opening that address directly must return the actual JSON file without a login, HTML wrapper or redirect to a dashboard.
-4. In your Owlbear profile choose **Add Extension**, paste the manifest URL, then enable **Turnwatch Initiative** for the room. Open a scene and click the die in the extension bar.
-
-For a subdirectory, set the build environment variable `TURNWATCH_BASE_PATH` to its path, such as `/my-repo`. The build adjusts the manifest and the header rule automatically. Leave it unset for the site root. Keep the hosting origin stable across upgrades to retain browser storage.
-
 ## At the table
 
 - Select one or more **Character** images and use the die icon in the token menu. If every selected token is tracked, the action removes those entries. Otherwise it adds missing entries. The map tokens themselves stay unchanged.
