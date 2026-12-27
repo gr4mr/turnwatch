@@ -1,0 +1,15 @@
+{
+  "name": "Turnwatch Initiative",
+  "version": "1.0.0",
+  "manifest_version": 1,
+  "description": "Track initiative and AC together. The GM manages HP, hidden tokens and staged arrivals.",
+  "icon": "/turnwatch.svg",
+  "background_url": "/background.html",
+  "action": {
+    "title": "Turnwatch",
+    "icon": "/turnwatch.svg",
+    "popover": "/index.html",
+    "width": 460,
+    "height": 534
+  }
+}
